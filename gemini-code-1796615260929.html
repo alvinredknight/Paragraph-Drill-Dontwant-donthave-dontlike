@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en" data-xmas="santa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nǐ Hǎo Starter · Festive Interactive Edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+:root{
+  --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --f-body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --f-zh:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --good:#16A34A; --good-soft:#DCFCE7;
+  --bad:#DC2626; --bad-soft:#FEE2E2;
+  --gold:#F59E0B; --gold-soft:#FEF3C7;
+  --on-accent:#FFFFFF; --on-gold:#451A03;
+}
+:root[data-xmas="santa"]{
+  --bg:#FDF2F2; --bg-grad:linear-gradient(160deg,#FFF5F5 0%,#FEE2E2 50%,#ECFDF5 100%);
+  --surface:#FFFFFF; --surface2:#FFF8F8; --ink:#1F2937; --ink2:#6B7280; --line:#FECACA;
+  --primary:#B91C1C; --primary-soft:#FEE2E2;
+  --accent:#15803D; --accent-soft:#DCFCE7;
+  --accent2:#D97706; --accent2-soft:#FEF3C7;
+  --sky:#0284C7;
+}
+:root[data-xmas="snowman"]{
+  --bg:#F0F9FF; --bg-grad:linear-gradient(160deg,#F0F9FF 0%,#E0F2FE 55%,#F8FAFC 100%);
+  --surface:#FFFFFF; --surface2:#F0F9FF; --ink:#0F172A; --ink2:#475569; --line:#BAE6FD;
+  --primary:#0284C7; --primary-soft:#E0F2FE;
+  --accent:#EA580C; --accent-soft:#FFEDD5;
+  --accent2:#0D9488; --accent2-soft:#CCFBF1;
+  --sky:#0369A1;
+}
+:root[data-xmas="chimney"]{
+  --bg:#FEF7ED; --bg-grad:linear-gradient(160deg,#FFFBEB 0%,#FFEDD5 55%,#FEF2F2 100%);
+  --surface:#FFFFFF; --surface2:#FFF7ED; --ink:#292524; --ink2:#78716C; --line:#FED7AA;
+  --primary:#9A3412; --primary-soft:#FFEDD5;
+  --accent:#166534; --accent-soft:#DCFCE7;
+  --accent2:#B45309; --accent2-soft:#FEF3C7;
+  --sky:#C2410C;
+}
+:root[data-xmas="aurora"]{
+  --bg:#0B1120; --bg-grad:linear-gradient(155deg,#0B1120 0%,#131C31 45%,#0F292E 100%);
+  --surface:#162033; --surface2:#1E293B; --ink:#F8FAFC; --ink2:#94A3B8; --line:#334155;
+  --primary:#10B981; --primary-soft:#064E3B;
+  --accent:#8B5CF6; --accent-soft:#2E1065;
+  --accent2:#06B6D4; --accent2-soft:#164E63;
+  --good:#34D399; --good-soft:#064E3B;
+  --bad:#F87171; --bad-soft:#450A0A;
+  --gold:#FBBF24; --gold-soft:#451A03;
+  --on-accent:#022C22; --on-gold:#FEF3C7;
+  --sky:#38BDF8;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh;
+  background:var(--bg); background-image:var(--bg-grad); background-attachment:fixed;
+  color:var(--ink); font:500 16px/1.5 var(--f-body); touch-action:manipulation;
+}
+.app{max-width:980px;margin:0 auto;padding:20px 16px 88px}
+h1,h2,h3{font-family:var(--f-display);margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Header & Bars */
+.top{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:14px}
+.seal{
+  width:60px;height:60px;border-radius:16px;background:var(--primary);color:var(--on-accent);
+  display:grid;place-items:center;font:700 1.6rem/1 var(--f-zh);
+  box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 35%,transparent);flex:none;
+}
+h1{font-size:clamp(1.4rem,4.5vw,1.95rem)}
+.tag{color:var(--ink2);font-size:.88rem;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  background:var(--gold);color:var(--on-gold);font-weight:800;font-size:.9rem;
+}
+.tg{
+  display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 11px 4px 8px;
+  border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:.83rem;
+}
+.tg i{width:26px;height:15px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.tg i::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.tg[aria-pressed="true"] i{background:var(--accent)}
+.tg[aria-pressed="true"] i::after{transform:translateX(11px)}
+
+.bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);
+  margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+.theme-group,.io-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.theme-btn{
+  padding:5px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);
+  font-weight:700;font-size:.8rem;transition:all .15s;
+}
+.theme-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-accent)}
+
+/* Profile */
+.me{border-radius:16px;border:1.5px solid var(--line);background:var(--surface);margin-bottom:14px;overflow:hidden}
+.me summary{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:11px 16px;cursor:pointer;list-style:none;font-weight:700}
+.me summary::-webkit-details-marker{display:none}
+.me .chg{margin-left:auto;color:var(--primary);font-weight:800;font-size:.86rem}
+.me-grid{display:grid;grid-template-columns:1fr 210px;gap:16px;padding:4px 16px 16px}
+@media(max-width:680px){.me-grid{grid-template-columns:1fr}}
+.mefields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.mefields label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--ink2)}
+.mefields input,.mefields select{
+  min-height:40px;padding:5px 10px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--surface2);color:var(--ink);font-weight:700;font-size:.9rem;width:100%;
+}
+.selfie-box{
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;
+  border-radius:14px;background:var(--surface2);border:1.5px dashed var(--line);text-align:center;
+}
+.selfie-preview{
+  position:relative;width:108px;height:108px;border-radius:50%;overflow:hidden;
+  background:var(--primary-soft);border:3px solid var(--primary);display:grid;place-items:center;
+}
+.selfie-preview img,.selfie-preview video{width:100%;height:100%;object-fit:cover}
+.selfie-placeholder{font-size:2.2rem}
+.master-overlay{
+  position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#B45309,#F59E0B,#B45309);
+  color:#FFF;font-size:.66rem;font-weight:800;padding:3px 0;letter-spacing:.06em;text-transform:uppercase;
+}
+.selfie-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+
+/* Tabs */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tab{
+  display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--surface);text-align:left;
+}
+.tab small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:800}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tab b{font-size:1rem;font-weight:800}
+.badge{font-style:normal;font-size:.76rem;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--surface2);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--part);border-color:var(--part);color:var(--on-accent)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.85}
+.tab[aria-selected="true"] .badge{background:rgba(255,255,255,.22);color:inherit}
+.t3,.p3{--part:var(--accent2);--part-soft:var(--accent2-soft)}
+.t4,.p4{--part:var(--gold);--part-soft:var(--gold-soft)}
+
+/* Cards & Controls */
+.phead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.phead h2{font-size:1.3rem}
+.lead{color:var(--ink2);margin-bottom:14px;font-size:.93rem}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line)}
+.seg button{border:0;background:none;min-height:34px;padding:4px 13px;border-radius:8px;font-weight:700;font-size:.85rem}
+.seg button[aria-pressed="true"]{background:var(--part);color:var(--on-accent)}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.cardtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.count{font-size:.8rem;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--part-soft);font-weight:700;font-size:.82rem}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;
+  padding:6px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);
+  color:var(--ink);font-weight:700;font-size:.88rem;transition:transform .08s,opacity .15s;
+}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:.78rem;border-radius:9px}
+.btn:active:not([disabled]){transform:scale(.97)}
+.btn.pri{background:var(--part,var(--primary));border-color:var(--part,var(--primary));color:var(--on-accent)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* Chinese Display */
+.py{font:700 .76rem/1.3 var(--f-body);color:var(--ink2);white-space:nowrap}
+.hz{font-size:var(--hz);font-weight:700;line-height:1.15}
+.nm .hz{font-family:var(--f-display);font-size:calc(var(--hz)*.82)}
+.pu{font:700 var(--hz)/1.15 var(--f-zh);align-self:flex-end;padding-bottom:6px}
+body.hide-py .py{display:none}
+body.hide-en .en-hint{display:none}
+.speaking{animation:pulse .8s ease-in-out infinite}
+.enbig{font:800 1.3rem var(--f-display)}
+.lit{color:var(--ink2);font-size:.86rem}
+.fb{min-height:1.4em;margin-top:12px;font-weight:700}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 4px}
+.result .big{font:800 2.5rem var(--f-display);color:var(--part)}
+
+/* Builder, Categorized Pool, Sentence Patterns & Paragraph */
+.tray{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;min-height:92px;padding:12px;margin-top:12px;border-radius:16px;background:var(--part-soft);border:1.5px dashed var(--part)}
+.slot{width:64px;height:72px;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;min-height:80px}
+.tile{display:inline-flex;flex-direction:column;align-items:center;padding:5px 11px 7px;border-radius:12px;background:var(--surface);color:var(--ink);border:1.5px solid var(--cc,var(--line));font-family:var(--f-zh);--hz:1.55rem;min-width:52px}
+.c0{--cc:var(--primary)}.c1{--cc:var(--accent)}.c2{--cc:var(--accent2)}.c3{--cc:var(--gold)}.c4{--cc:var(--sky)}
+.tile .tn{font:700 .68rem/1.2 var(--f-body);color:var(--ink2)}
+.tile.ok{background:var(--good-soft);border-color:var(--good)}
+.tile.no{background:var(--bad-soft);border-color:var(--bad);animation:shake .35s}
+.tile.punct{min-width:44px;background:var(--gold-soft);border-color:var(--gold)}
+
+.pat-box{
+  margin-bottom:14px;padding:12px 14px;border-radius:14px;background:var(--gold-soft);
+  border:1.5px solid var(--gold);
+}
+.pat-box-head{font-size:.82rem;font-weight:800;color:var(--on-gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pat-bar{display:flex;flex-wrap:wrap;gap:6px}
+.pat-pill{padding:5px 10px;border-radius:10px;background:var(--surface);border:1.5px solid var(--line);font-size:.8rem;font-weight:700;color:var(--ink)}
+.pat-pill b{font-family:var(--f-zh);color:var(--primary)}
+
+.cat-pool{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.cat-group{padding:10px 12px;border-radius:14px;background:var(--surface2);border:1.5px solid var(--line)}
+.cat-title{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.cat-tiles{display:flex;flex-wrap:wrap;gap:7px}
+
+.para-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.para-item{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-radius:12px;background:var(--surface2);border:1.5px solid var(--line);
+}
+.para-item.ok{background:var(--good-soft);border-color:var(--good)}
+.para-item.no{background:var(--bad-soft);border-color:var(--bad)}
+.name-adder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.name-adder input{min-height:38px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700}
+
+/* Word List & Slide-up Drawer */
+.wl-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.wl-search{flex:1;min-width:180px;min-height:40px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-weight:600}
+.wl-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.wl-cat{padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);font-weight:700;font-size:.8rem}
+.wl-cat[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-accent)}
+.wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.wcard{
+  display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--surface2);text-align:left;transition:transform .1s;
+}
+.wcard:hover{border-color:var(--primary)}
+.wcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wcard-zh{font:700 1.45rem var(--f-zh);color:var(--ink)}
+.wcard-py{font-size:.82rem;font-weight:700;color:var(--primary)}
+.wcard-en{font-size:.88rem;font-weight:700;color:var(--ink2)}
+.wcard-ex{
+  margin-top:4px;padding-top:6px;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--ink2);
+}
+.wcard-ex b{font-family:var(--f-zh);font-size:.9rem;color:var(--ink)}
+
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.drawer{
+  width:100%;max-width:960px;max-height:84vh;background:var(--surface);border-radius:24px 24px 0 0;
+  padding:18px 18px 28px;overflow-y:auto;box-shadow:0 -10px 30px rgba(0,0,0,.25);animation:slideUp .22s ease-out;
+}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* Summary */
+.sum-grid{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center}
+@media(max-width:640px){.sum-grid{grid-template-columns:1fr;text-align:center}}
+.sum-selfie{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sum-selfie .selfie-preview{width:146px;height:146px;border-width:4px}
+.status-pill{display:inline-block;padding:6px 18px;border-radius:999px;font-weight:800;font-size:1rem;letter-spacing:.04em}
+.status-pill.pass{background:var(--good-soft);color:var(--good);border:2px solid var(--good)}
+.status-pill.pending{background:var(--surface2);color:var(--ink2);border:2px solid var(--line)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.bcard{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);text-align:center;opacity:.45}
+.bcard.earned{opacity:1;background:var(--gold-soft);border-color:var(--gold)}
+.bcard .bi{font-size:1.8rem;display:block;margin-bottom:4px}
+.bcard b{font-size:.86rem;display:block}
+.bcard small{font-size:.75rem;color:var(--ink2)}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}
+.stat{padding:10px 12px;border-radius:12px;background:var(--surface2);border:1.5px solid var(--line);text-align:center}
+.stat span{display:block;font-size:.75rem;color:var(--ink2);font-weight:700}
+.stat b{font-size:1.15rem;font-weight:800}
+
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;font-weight:700;z-index:95;font-size:.9rem}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:90}
+#confetti i{position:absolute;top:-16px;width:9px;height:13px;border-radius:3px;animation:fall 2.2s ease-in forwards}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:.9}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="seal" id="themeSeal" aria-hidden="true">🎅</div>
+      <div>
+        <h1>Nǐ Hǎo Starter</h1>
+        <p class="tag">Festive Interactive Chinese · Family, Likes & Pets Builder (10-Point Challenge)</p>
+      </div>
+    </div>
+    <div class="tools" role="group" aria-label="Settings">
+      <button class="btn sm pri" id="btnOpenWords" type="button">📖 Word List</button>
+      <span class="pill" id="scorePill">Score: 0 / 10</span>
+      <button class="tg" id="tgPy" type="button" aria-pressed="true"><i></i>Pinyin</button>
+      <button class="tg" id="tgEn" type="button" aria-pressed="true"><i></i>Hints</button>
+      <button class="tg" id="tgSnd" type="button" aria-pressed="true"><i></i>Sound</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="theme-group" role="group" aria-label="Christmas Themes">
+      <span style="font-size:.8rem;font-weight:800;color:var(--ink2)">Theme:</span>
+      <button class="theme-btn" data-set-theme="santa" aria-pressed="true">🎅 Santa & Rudolph</button>
+      <button class="theme-btn" data-set-theme="snowman" aria-pressed="false">⛄ Snowman</button>
+      <button class="theme-btn" data-set-theme="chimney" aria-pressed="false">🧱 Chimney</button>
+      <button class="theme-btn" data-set-theme="aurora" aria-pressed="false">🌌 Northern Aurora</button>
+    </div>
+    <div class="io-group">
+      <button class="btn sm pri" id="btnSave" type="button" disabled title="Complete Guided Build to save">💾 Save</button>
+      <button class="btn sm" id="btnLoad" type="button">📂 Load</button>
+      <input type="file" id="fileLoad" accept=".json" hidden>
+    </div>
+  </div>
+
+  <details class="me" id="me">
+    <summary>
+      <span>Student Profile:</span>
+      <b id="meSum"></b>
+      <span class="chg">Edit / Selfie</span>
+    </summary>
+    <div class="me-grid">
+      <div class="mefields">
+        <label>Student Name<input id="inName" type="text" maxlength="24" value="Mia" autocomplete="off"></label>
+        <label>Grade Level<select id="inGrade"></select></label>
+        <label>Class Level
+          <select id="inClass">
+            <option value="Novice-Low">Novice-Low</option>
+            <option value="Novice-Mid">Novice-Mid</option>
+            <option value="Novice-High">Novice-High</option>
+          </select>
+        </label>
+        <label>Age<input id="inAge" type="number" min="4" max="30" value="11"></label>
+        <label>Birth Month<select id="inMon"></select></label>
+        <label>Birth Day<select id="inDay"></select></label>
+      </div>
+      <div class="selfie-box">
+        <div class="selfie-preview">
+          <span class="selfie-placeholder" id="selfiePh">📷</span>
+          <video id="camVid" autoplay playsinline hidden></video>
+          <img id="selfieImg" alt="Student Selfie" hidden>
+          <div class="master-overlay" id="profileMasterTag" hidden>★ MASTER ★</div>
+        </div>
+        <div class="selfie-btns">
+          <button class="btn sm pri" id="btnCam" type="button">Camera</button>
+          <button class="btn sm gold" id="btnSnap" type="button" hidden>Snap</button>
+          <button class="btn sm" id="btnUploadSelfie" type="button">Upload</button>
+          <input type="file" id="fileSelfie" accept="image/*" hidden>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <nav class="tabs" role="tablist" aria-label="Lesson parts">
+    <button class="tab t3" id="tab3" role="tab" type="button" aria-selected="true"><small>Activity</small><span class="trow"><b>Build & Write</b><em class="badge" id="badge3">0/10</em></span></button>
+    <button class="tab t4" id="tab4" role="tab" type="button" aria-selected="false"><small>Report</small><span class="trow"><b>Summary</b><em class="badge" id="badge4">0/10</em></span></button>
+  </nav>
+
+  <main>
+    <!-- BUILD & WRITE -->
+    <section class="p3" id="p3" role="tabpanel">
+      <div class="phead">
+        <h2>Build & Write (10 pts)</h2>
+        <div class="seg" role="group">
+          <button type="button" id="p3Words" aria-pressed="false">Words</button>
+          <button type="button" id="p3Guided" aria-pressed="true">Guided Build</button>
+          <button type="button" id="p3Free" aria-pressed="false">Free Build</button>
+          <button type="button" id="p3Para" aria-pressed="false">Paragraph (10)</button>
+        </div>
+      </div>
+      <div id="p3WordsWrap" hidden></div>
+      <div id="p3GuidedWrap"></div>
+      <div id="p3FreeWrap" hidden></div>
+      <div id="p3ParaWrap" hidden></div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="p4" id="p4" role="tabpanel" hidden>
+      <div class="phead"><h2>Activity Summary & Certificate</h2></div>
+      <div class="card">
+        <div class="sum-grid">
+          <div class="sum-selfie">
+            <div class="selfie-preview">
+              <span class="selfie-placeholder" id="sumSelfiePh">🎓</span>
+              <img id="sumSelfieImg" alt="Student Selfie" hidden>
+              <div class="master-overlay" id="sumMasterTag" hidden>★ MASTER ★</div>
+            </div>
+            <div id="sumStatus" class="status-pill pending">IN PROGRESS</div>
+          </div>
+          <div>
+            <h3 id="sumName" style="font-size:1.5rem;margin-bottom:4px">Mia</h3>
+            <p id="sumMeta" style="color:var(--ink2);font-weight:700;margin-bottom:12px">Grade 1 · Novice-Low</p>
+            <div class="stats-row">
+              <div class="stat"><span>Total Score</span><b id="sumScore">0 / 10</b></div>
+              <div class="stat"><span>Errors</span><b id="sumErrs">0</b></div>
+              <div class="stat"><span>Times Done</span><b id="sumAttempts">1</b></div>
+            </div>
+          </div>
+        </div>
+        <h3 style="margin-top:16px;font-size:1.05rem">Earned Badges</h3>
+        <div class="badge-grid">
+          <div class="bcard" id="bdg3"><span class="bi">🎁</span><b>Builder Badge</b><small>Guided Build Done</small></div>
+          <div class="bcard" id="bdgM"><span class="bi">👑</span><b>MASTER Badge</b><small>10/10 · Zero Errors</small></div>
+        </div>
+        <div class="actions" style="justify-content:center;margin-top:18px">
+          <button class="btn gold" id="btnDownloadPng" type="button" style="font-size:1rem;padding:12px 24px">📥 Click Here to Download the Summary</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Slide-up Word List Drawer -->
+<div class="drawer-bg" id="wordDrawerBg" hidden>
+  <div class="drawer" role="dialog" aria-label="Word List">
+    <div class="drawer-head">
+      <h2>📖 Word List & Sentence Patterns</h2>
+      <button class="btn sm" id="btnCloseWords" type="button">✕ Close</button>
+    </div>
+    <div id="drawerWordsBody"></div>
+  </div>
+</div>
+
+<canvas id="exportCanvas" width="960" height="1080" hidden></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Core Data ---------- */
+const ZD=['零','一','二','三','四','五','六','七','八','九'];
+const PD=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ'];
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const THEME_META={
+  santa:{name:'Santa & Rudolph',seal:'🎅',bg:'#FFF5F5',accent:'#B91C1C',accent2:'#15803D',text:'#1F2937'},
+  snowman:{name:'Snowman',seal:'⛄',bg:'#F0F9FF',accent:'#0284C7',accent2:'#EA580C',text:'#0F172A'},
+  chimney:{name:'Christmas Chimney',seal:'🧱',bg:'#FFFBEB',accent:'#9A3412',accent2:'#166534',text:'#292524'},
+  aurora:{name:'Northern Aurora',seal:'🌌',bg:'#0B1120',accent:'#10B981',accent2:'#8B5CF6',text:'#F8FAFC'}
+};
+
+function zhNum(n){ if(n<10)return ZD[n]; if(n===10)return '十'; if(n<20)return '十'+ZD[n-10]; const t=Math.floor(n/10),u=n%10; return ZD[t]+'十'+(u?ZD[u]:''); }
+function pyNum(n){ if(n<10)return PD[n]; if(n===10)return 'shí'; if(n<20)return 'shí'+PD[n-10]; const t=Math.floor(n/10),u=n%10; return PD[t]+'shí'+(u?PD[u]:''); }
+function enNum(n){ if(n<20)return ONES[n]; const t=Math.floor(n/10),u=n%10; return TENS[t]+(u?'-'+ONES[u]:''); }
+function ord(n){ const v=n%100,s=['th','st','nd','rd']; return n+(s[(v-20)%10]||s[v]||s[0]); }
+const C=(zh,py,en,kind)=>({zh,py,en,kind:kind||'zh'});
+
+/* ---------- Vocabulary Database ---------- */
+const VOCAB=[
+  // Greetings & Pronouns
+  {zh:'你好',py:'nǐ hǎo',en:'hello',cat:'Greetings',ex:{zh:'你好！我是小美。',py:'Nǐ hǎo! Wǒ shì Xiǎo Měi.',en:'Hello! I am Xiao Mei.'}},
+  {zh:'我',py:'wǒ',en:'I / me',cat:'Greetings',ex:{zh:'我是学生。',py:'Wǒ shì xuéshēng.',en:'I am a student.'}},
+  {zh:'你',py:'nǐ',en:'you',cat:'Greetings',ex:{zh:'你今年几岁？',py:'Nǐ jīnnián jǐ suì?',en:'How old are you?'}},
+  {zh:'他',py:'tā',en:'he / him',cat:'Greetings',ex:{zh:'他是谁？',py:'Tā shì shéi?',en:'Who is he?'}},
+  {zh:'她',py:'tā',en:'she / her',cat:'Greetings',ex:{zh:'她是我姐姐。',py:'Tā shì wǒ jiějie.',en:'She is my older sister.'}},
+  {zh:'的',py:'de',en:'possessive (of / \'s)',cat:'Greetings',ex:{zh:'我的小狗很可爱。',py:'Wǒ de xiǎogǒu hěn kě\'ài.',en:'My puppy is cute.'}},
+  {zh:'是',py:'shì',en:'am / is / are',cat:'Greetings',ex:{zh:'我的生日是五月三日。',py:'Wǒ de shēngrì shì wǔ yuè sān rì.',en:'My birthday is May 3.'}},
+  {zh:'今年',py:'jīnnián',en:'this year',cat:'Greetings',ex:{zh:'我今年十岁。',py:'Wǒ jīnnián shí suì.',en:'I am 10 years old.'}},
+  {zh:'岁',py:'suì',en:'years old',cat:'Greetings',ex:{zh:'哥哥今年九岁。',py:'Gēge jīnnián jiǔ suì.',en:'Older brother is 9 years old.'}},
+  {zh:'生日',py:'shēngrì',en:'birthday',cat:'Greetings',ex:{zh:'你的生日是几月几日？',py:'Nǐ de shēngrì shì jǐ yuè jǐ rì?',en:'When is your birthday?'}},
+  // Family & Animals
+  {zh:'爸爸',py:'bàba',en:'dad / father',cat:'Family & Pets',ex:{zh:'我爱爸爸。',py:'Wǒ ài bàba.',en:'I love dad.'}},
+  {zh:'妈妈',py:'māma',en:'mom / mother',cat:'Family & Pets',ex:{zh:'我有爸爸和妈妈。',py:'Wǒ yǒu bàba hé māma.',en:'I have a dad and a mom.'}},
+  {zh:'哥哥',py:'gēge',en:'older brother',cat:'Family & Pets',ex:{zh:'我有哥哥。',py:'Wǒ yǒu gēge.',en:'I have an older brother.'}},
+  {zh:'姐姐',py:'jiějie',en:'older sister',cat:'Family & Pets',ex:{zh:'你有没有姐姐？',py:'Nǐ yǒu méiyǒu jiějie?',en:'Do you have an older sister?'}},
+  {zh:'弟弟',py:'dìdi',en:'younger brother',cat:'Family & Pets',ex:{zh:'我没有弟弟。',py:'Wǒ méiyǒu dìdi.',en:'I do not have a younger brother.'}},
+  {zh:'妹妹',py:'mèimei',en:'younger sister',cat:'Family & Pets',ex:{zh:'妹妹今年五岁。',py:'Mèimei jīnnián wǔ suì.',en:'Younger sister is 5 years old.'}},
+  {zh:'狗',py:'gǒu',en:'dog',cat:'Family & Pets',ex:{zh:'我有一只狗。 / 我要狗。',py:'Wǒ yǒu gǒu. / Wǒ yào gǒu.',en:'I have a dog. / I want a dog.'}},
+  {zh:'猫',py:'māo',en:'cat',cat:'Family & Pets',ex:{zh:'我有猫和狗。',py:'Wǒ yǒu māo hé gǒu.',en:'I have a cat and a dog.'}},
+  {zh:'兔子',py:'tùzi',en:'rabbit',cat:'Family & Pets',ex:{zh:'我喜欢兔子。',py:'Wǒ xǐhuan tùzi.',en:'I like rabbits.'}},
+  {zh:'老鼠',py:'lǎoshǔ',en:'mouse / rat',cat:'Family & Pets',ex:{zh:'我不喜欢老鼠。',py:'Wǒ bù xǐhuan lǎoshǔ.',en:'I do not like mice.'}},
+  {zh:'小鱼',py:'xiǎoyú',en:'little fish',cat:'Family & Pets',ex:{zh:'我有三条小鱼。 / 我要小鱼。',py:'Wǒ yǒu xiǎoyú. / Wǒ yào xiǎoyú.',en:'I have little fish. / I want a little fish.'}},
+  // Verbs, Likes & Questions
+  {zh:'有',py:'yǒu',en:'have / has',cat:'Verbs & More',ex:{zh:'我有姐姐和弟弟。',py:'Wǒ yǒu jiějie hé dìdi.',en:'I have an older sister and younger brother.'}},
+  {zh:'没有',py:'méiyǒu',en:'do not have',cat:'Verbs & More',ex:{zh:'我没有哥哥。',py:'Wǒ méiyǒu gēge.',en:'I do not have an older brother.'}},
+  {zh:'爱',py:'ài',en:'love',cat:'Verbs & More',ex:{zh:'我爱爸爸和妈妈。',py:'Wǒ ài bàba hé māma.',en:'I love dad and mom.'}},
+  {zh:'不爱',py:'bù ài',en:'do not love',cat:'Verbs & More',ex:{zh:'我不爱老鼠。',py:'Wǒ bù ài lǎoshǔ.',en:'I do not love mice.'}},
+  {zh:'要',py:'yào',en:'want',cat:'Verbs & More',ex:{zh:'我要兔子。',py:'Wǒ yào tùzi.',en:'I want a rabbit.'}},
+  {zh:'不要',py:'bù yào',en:'do not want',cat:'Verbs & More',ex:{zh:'我不要老鼠。',py:'Wǒ bù yào lǎoshǔ.',en:'I do not want a mouse.'}},
+  {zh:'喜欢',py:'xǐhuan',en:'like',cat:'Verbs & More',ex:{zh:'我喜欢小鱼和兔子。',py:'Wǒ xǐhuan xiǎoyú hé tùzi.',en:'I like little fish and rabbits.'}},
+  {zh:'不喜欢',py:'bù xǐhuan',en:'do not like',cat:'Verbs & More',ex:{zh:'我不喜欢老鼠。',py:'Wǒ bù xǐhuan lǎoshǔ.',en:'I do not like mice.'}},
+  {zh:'和',py:'hé',en:'and',cat:'Verbs & More',ex:{zh:'爸爸和妈妈',py:'bàba hé māma',en:'dad and mom'}},
+  {zh:'谁',py:'shéi',en:'who',cat:'Verbs & More',ex:{zh:'他是谁？',py:'Tā shì shéi?',en:'Who is he?'}},
+  {zh:'几',py:'jǐ',en:'how many',cat:'Verbs & More',ex:{zh:'你有几个哥哥？',py:'Nǐ yǒu jǐ gè gēge?',en:'How many older brothers do you have?'}},
+  {zh:'今天',py:'jīntiān',en:'today',cat:'Verbs & More',ex:{zh:'今天是我的生日。',py:'Jīntiān shì wǒ de shēngrì.',en:'Today is my birthday.'}},
+  {zh:'明天',py:'míngtiān',en:'tomorrow',cat:'Verbs & More',ex:{zh:'明天是妈妈的生日。',py:'Míngtiān shì māma de shēngrì.',en:'Tomorrow is mom\'s birthday.'}},
+  // Numbers & Unit Word
+  ...Array.from({length:10},(_,i)=>({
+    zh:zhNum(i+1),py:pyNum(i+1),en:(i+1)+' ('+enNum(i+1)+')',cat:'Numbers',
+    ex:{zh:'我今年'+zhNum(i+1)+'岁。',py:'Wǒ jīnnián '+pyNum(i+1)+' suì.',en:'I am '+(i+1)+' years old.'}
+  })),
+  {zh:'个',py:'gè',en:'unit / measure word',cat:'Numbers',ex:{zh:'我有两个哥哥。',py:'Wǒ yǒu èr gè gēge.',en:'I have two older brothers.'}},
+  // Patterns
+  {zh:'我有…',py:'wǒ yǒu…',en:'I have …',cat:'Patterns',ex:{zh:'我有兔子。',py:'Wǒ yǒu tùzi.',en:'I have a rabbit.'}},
+  {zh:'我没有…',py:'wǒ méiyǒu…',en:'I do not have …',cat:'Patterns',ex:{zh:'我没有老鼠。',py:'Wǒ méiyǒu lǎoshǔ.',en:'I do not have a mouse.'}},
+  {zh:'我爱 / 不爱…',py:'wǒ ài / bù ài…',en:'I love / do not love …',cat:'Patterns',ex:{zh:'我爱妈妈。',py:'Wǒ ài māma.',en:'I love mom.'}},
+  {zh:'我要 / 不要…',py:'wǒ yào / bù yào…',en:'I want / do not want …',cat:'Patterns',ex:{zh:'我要小鱼，不要老鼠。',py:'Wǒ yào xiǎoyú, bù yào lǎoshǔ.',en:'I want a little fish, not a mouse.'}},
+  {zh:'我喜欢 / 不喜欢…',py:'wǒ xǐhuan / bù xǐhuan…',en:'I like / do not like …',cat:'Patterns',ex:{zh:'我喜欢狗和猫。',py:'Wǒ xǐhuan gǒu hé māo.',en:'I like dogs and cats.'}},
+  {zh:'我的…',py:'wǒ de…',en:'my …',cat:'Patterns',ex:{zh:'我的兔子',py:'wǒ de tùzi',en:'my rabbit'}},
+  {zh:'你有几个…？',py:'nǐ yǒu jǐ gè…?',en:'How many … do you have?',cat:'Patterns',ex:{zh:'你有几个弟弟？',py:'Nǐ yǒu jǐ gè dìdi?',en:'How many younger brothers do you have?'}}
+];
+
+const FAM_WORDS=[
+  {id:'f_baba',zh:'爸爸',py:'bàba',en:'dad'},
+  {id:'f_mama',zh:'妈妈',py:'māma',en:'mom'},
+  {id:'f_gege',zh:'哥哥',py:'gēge',en:'older brother'},
+  {id:'f_jiejie',zh:'姐姐',py:'jiějie',en:'older sister'},
+  {id:'f_didi',zh:'弟弟',py:'dìdi',en:'younger brother'},
+  {id:'f_meimei',zh:'妹妹',py:'mèimei',en:'younger sister'}
+];
+const PET_WORDS=[
+  {zh:'狗',py:'gǒu',en:'dog'},
+  {zh:'猫',py:'māo',en:'cat'},
+  {zh:'兔子',py:'tùzi',en:'rabbit'},
+  {zh:'老鼠',py:'lǎoshǔ',en:'mouse'},
+  {zh:'小鱼',py:'xiǎoyú',en:'little fish'}
+];
+const SIBLINGS=FAM_WORDS.slice(2);
+const SAMPLE_NAMES=['Mia','Leo','Emma','Noah','小美','小明'];
+
+function mkAge(n,subj){
+  const s=subj||C('我','wǒ','I');
+  const enSubj=s.zh==='我'?'I am':(s.en.charAt(0).toUpperCase()+s.en.slice(1)+' is');
+  return {chunks:[s,C('今年','jīnnián','this year'),C(zhNum(n),pyNum(n),n+' ('+enNum(n)+')'),C('岁','suì','years old')],end:'。',en:enSubj+' '+n+' years old.'};
+}
+function mkBday(m,d){ return {chunks:[C('我','wǒ','I'),C('的','de','my (\'s)'),C('生日','shēngrì','birthday'),C('是','shì','is'),C(zhNum(m)+'月',pyNum(m)+' yuè',MONTHS[m-1]),C(zhNum(d)+'日',pyNum(d)+' rì','the '+ord(d))],end:'。',en:'My birthday is '+MONTHS[m-1]+' '+d+'.'}; }
+function mkName(nm,en){ return {chunks:[C('我','wǒ','I'),C('是','shì','am / is'),nm],end:'。',en}; }
+
+function mkGreetSet(p){
+  return [
+    {id:'hi1',chunks:[C('你好','nǐ hǎo','hello')],end:'！',en:'Hello!',build:[C('你','nǐ','you'),C('好','hǎo','good')]},
+    Object.assign(mkName(C(p.name,'(your name)','your name','name'),'I am '+p.name+'.'),{id:'name'}),
+    Object.assign(mkAge(p.age),{id:'age'}),
+    Object.assign(mkBday(p.m,p.d),{id:'bday'}),
+    {id:'qage',chunks:[C('你','nǐ','you'),C('今年','jīnnián','this year'),C('几','jǐ','how many'),C('岁','suì','years old')],end:'？',en:'How old are you?'}
+  ];
+}
+
+function lineParts(l){
+  const out=[]; let buf='';
+  l.chunks.forEach(c=>{
+    if(c.kind==='name'){ if(buf){out.push({t:buf,lang:'zh'});buf='';} out.push({t:c.zh,lang:'en'}); }
+    else buf+=c.zh;
+  });
+  if(buf||!out.length) out.push({t:buf+(l.end||''),lang:'zh'});
+  else if(l.end) out.push({t:l.end,lang:'zh'});
+  return out;
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const $= (s,r)=>(r||document).querySelector(s);
+const $$= (s,r)=>Array.from((r||document).querySelectorAll(s));
+function el(t,c,txt){const e=document.createElement(t); if(c)e.className=c; if(txt!=null)e.textContent=txt; return e;}
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const ICON={
+  spk:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>'
+};
+
+/* ---------- State ---------- */
+const DB_KEY='nihao_xmas_attempts_v4';
+function getAttempts(){ return parseInt(localStorage.getItem(DB_KEY)||'0',10); }
+function incAttempts(){ const n=getAttempts()+1; localStorage.setItem(DB_KEY,String(n)); return n; }
+
+const S={
+  tab:3, p3Mode:'guided', sound:true, theme:'santa',
+  p:{name:'Mia',grade:'Grade 1',cls:'Novice-Low',age:11,m:9,d:28},
+  selfie:null,
+  greet:[], build:null,
+  freeTiles:[], customNames:[...SAMPLE_NAMES], paraSents:[],
+  score:0, done:false, errors:0,
+  attempts:incAttempts()
+};
+const G=id=>S.greet.find(x=>x.id===id);
+function isMaster(){ return S.done&&S.score===10&&S.errors===0; }
+function isPassed(){ return S.score>=8; }
+
+/* ---------- Audio & Speech ---------- */
+let ac=null;
+function ctx(){
+  if(!ac){ const A=window.AudioContext||window.webkitAudioContext; if(A){ try{ac=new A();}catch(e){} } }
+  if(ac&&ac.state==='suspended'){ try{ac.resume();}catch(e){} }
+  return ac;
+}
+function tone(f,t0,dur,type,vol){
+  const a=ctx(); if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;
+  o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.05);
+}
+const sfx={
+  good:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.18,'triangle',.13)),
+  bad:()=>{tone(220,0,.16,'sawtooth',.06);tone(165,.12,.22,'sawtooth',.06);},
+  win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.22,'triangle',.14))
+};
+function play(n){ if(S.sound){ try{sfx[n]();}catch(e){} } }
+
+const hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+let zhVoice=null,enVoice=null,spkTok=0;
+function loadVoices(){
+  if(!hasTTS)return;
+  const vs=window.speechSynthesis.getVoices()||[];
+  zhVoice=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;
+  enVoice=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+function stopSpeech(){ spkTok++; if(hasTTS){ try{window.speechSynthesis.cancel();}catch(e){} } }
+function speak(parts,slow){
+  if(!hasTTS||!parts.length) return delay(450);
+  const tok=++spkTok, ss=window.speechSynthesis;
+  try{ss.cancel();}catch(e){}
+  return new Promise(res=>{
+    let left=parts.length,fin=false;
+    const finish=()=>{ if(fin)return; fin=true; res(); };
+    setTimeout(finish,3200);
+    setTimeout(()=>{
+      if(tok!==spkTok){finish();return;}
+      parts.forEach(p=>{
+        const u=new SpeechSynthesisUtterance(p.t);
+        if(p.lang==='zh'){u.lang='zh-CN'; if(zhVoice)u.voice=zhVoice; u.rate=slow?0.5:0.82;}
+        else{u.lang='en-US'; if(enVoice)u.voice=enVoice; u.rate=0.92;}
+        let once=false; const h=()=>{ if(once)return; once=true; if(--left<=0)finish(); };
+        u.onend=h; u.onerror=h;
+        try{ss.speak(u);}catch(e){h();}
+      });
+    },40);
+  });
+}
+function chunkParts(c){
+  if(c.kind==='punct') return [];
+  return [{t:c.zh,lang:c.kind==='name'?'en':'zh'}];
+}
+function sayText(txt,lang='zh'){ return speak([{t:txt,lang}]); }
+function sayParts(parts,node,slow){
+  const valid=parts.filter(p=>p.t && !/^[。？！，、,.?!]+$/.test(p.t));
+  if(!valid.length) return delay(200);
+  if(node)node.classList.add('speaking');
+  return speak(valid,slow).then(()=>{ if(node)node.classList.remove('speaking'); });
+}
+
+/* ---------- UI Helpers ---------- */
+let toastTm=null;
+function toast(msg,ms){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTm); toastTm=setTimeout(()=>t.hidden=true,ms||2600); }
+function confetti(n){
+  const box=$('#confetti'),cols=['--primary','--accent','--accent2','--gold'];
+  for(let i=0;i<(n||36);i++){
+    const s=el('i'); s.style.left=Math.random()*100+'vw'; s.style.background='var('+cols[i%4]+')';
+    s.style.animationDelay=(Math.random()*.4)+'s'; s.style.setProperty('--dx',(Math.random()*160-80)+'px'); s.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    box.append(s); setTimeout(()=>s.remove(),2600);
+  }
+}
+function setFb(sel,msg,cls){ const f=$(sel); if(!f)return; f.textContent=msg||''; f.className='fb'+(cls?' '+cls:''); }
+
+function updateUI(){
+  $('#scorePill').textContent='Score: '+S.score+' / 10';
+  $('#badge3').textContent=S.score+'/10';
+  $('#badge4').textContent=S.score+'/10';
+  $('#btnSave').disabled=!S.done;
+
+  const master=isMaster();
+  $('#profileMasterTag').hidden=!master;
+  $('#sumMasterTag').hidden=!master;
+
+  $('#sumName').textContent=S.p.name;
+  $('#sumMeta').textContent=S.p.grade+' · '+S.p.cls+' · '+THEME_META[S.theme].name+' Theme';
+  $('#sumScore').textContent=S.score+' / 10';
+  $('#sumErrs').textContent=String(S.errors);
+  $('#sumAttempts').textContent=String(S.attempts);
+
+  const st=$('#sumStatus');
+  if(isPassed()){ st.textContent='PASSED'; st.className='status-pill pass'; }
+  else if(S.done){ st.textContent='TRY AGAIN'; st.className='status-pill pending'; }
+  else { st.textContent='IN PROGRESS'; st.className='status-pill pending'; }
+
+  $('#bdg3').classList.toggle('earned',S.done);
+  $('#bdgM').classList.toggle('earned',master);
+
+  if(S.selfie){
+    $('#selfieImg').src=S.selfie; $('#selfieImg').hidden=false; $('#selfiePh').hidden=true;
+    $('#sumSelfieImg').src=S.selfie; $('#sumSelfieImg').hidden=false; $('#sumSelfiePh').hidden=true;
+  }
+}
+
+/* ---------- Word List Component ---------- */
+const WL_CATS=['All','Greetings','Family & Pets','Verbs & More','Numbers','Patterns'];
+function mountWordList(container){
+  let activeCat='All', query='';
+  container.innerHTML='<div class="card"><div class="wl-tools"><input class="wl-search" type="search" placeholder="Search Chinese, pinyin, or English..."></div><div class="wl-cats"></div><div class="wl-grid"></div></div>';
+  const inp=$('.wl-search',container), catsBox=$('.wl-cats',container), grid=$('.wl-grid',container);
+
+  function draw(){
+    const q=query.trim().toLowerCase();
+    const list=VOCAB.filter(w=>{
+      if(activeCat!=='All'&&w.cat!==activeCat)return false;
+      if(!q)return true;
+      return w.zh.includes(q)||w.py.toLowerCase().includes(q)||w.en.toLowerCase().includes(q);
+    });
+    grid.textContent='';
+    if(!list.length){ grid.innerHTML='<p class="lead">No matching words found.</p>'; return; }
+    list.forEach(w=>{
+      const card=el('div','wcard');
+      const top=el('div','wcard-top');
+      top.append(el('span','wcard-zh',w.zh),el('span','wcard-py',w.py));
+      card.append(top,el('div','wcard-en',w.en));
+      card.onclick=e=>{
+        if(e.target.closest('.wcard-ex'))return;
+        sayText(w.zh.replace(/…/g,''));
+      };
+      if(w.ex){
+        const ex=el('div','wcard-ex');
+        const txt=el('div'); txt.innerHTML='<b>'+w.ex.zh+'</b><br><span>'+w.ex.en+'</span>';
+        const btn=el('button','btn sm'); btn.type='button'; btn.innerHTML=ICON.spk;
+        btn.onclick=e=>{ e.stopPropagation(); sayText(w.ex.zh); };
+        ex.append(txt,btn); card.append(ex);
+      }
+      grid.append(card);
+    });
+  }
+
+  WL_CATS.forEach(c=>{
+    const b=el('button','wl-cat',c); b.type='button'; b.setAttribute('aria-pressed',String(c===activeCat));
+    b.onclick=()=>{
+      activeCat=c;
+      $$('.wl-cat',catsBox).forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===c)));
+      draw();
+    };
+    catsBox.append(b);
+  });
+  inp.oninput=()=>{ query=inp.value; draw(); };
+  draw();
+}
+
+$('#btnOpenWords').onclick=()=>{ $('#wordDrawerBg').hidden=false; if(!$('#drawerWordsBody').children.length)mountWordList($('#drawerWordsBody')); };
+$('#btnCloseWords').onclick=()=>{$('#wordDrawerBg').hidden=true;};
+$('#wordDrawerBg').onclick=e=>{ if(e.target===$('#wordDrawerBg'))$('#wordDrawerBg').hidden=true; };
+
+/* ---------- Sentence Patterns, Categorized Word Pool, Guided, Free, Paragraph ---------- */
+const SENTENCE_PATTERNS_HTML=`
+  <div class="pat-box">
+    <div class="pat-box-head">
+      <span>📐 Sentence Patterns Guide</span>
+      <span style="font-size:.74rem;opacity:.85">End statements with <b>。</b> and questions with <b>？</b></span>
+    </div>
+    <div class="pat-bar">
+      <span class="pat-pill"><b>我有 / 没有</b> + [Family / Pet] + <b>。</b></span>
+      <span class="pat-pill"><b>我有</b> + [1–10] + <b>个</b> + [Family / Pet] + <b>。</b></span>
+      <span class="pat-pill"><b>我爱 / 不爱</b> + [Family / Pet] + <b>。</b></span>
+      <span class="pat-pill"><b>我要 / 不要</b> + [Pet] + <b>。</b></span>
+      <span class="pat-pill"><b>我喜欢 / 不喜欢</b> + [Family / Pet] + <b>。</b></span>
+      <span class="pat-pill"><b>我 + 的</b> + [Pet / 生日] + <b>。</b></span>
+      <span class="pat-pill">[Person] + <b>今年</b> + [1–10] + <b>岁 。</b></span>
+      <span class="pat-pill">[Person] + <b>是谁 ？</b></span>
+      <span class="pat-pill"><b>你有几</b> + <b>个</b> + [Family / Pet] + <b>？</b></span>
+    </div>
+  </div>
+`;
+
+const DISTRACTORS=[
+  C('爸爸','bàba','dad'),C('妈妈','māma','mom'),C('有','yǒu','have'),C('没有','méiyǒu','do not have'),
+  C('爱','ài','love'),C('不爱','bù ài','do not love'),C('要','yào','want'),C('不要','bù yào','do not want'),
+  C('喜欢','xǐhuan','like'),C('不喜欢','bù xǐhuan','do not like'),C('的','de','of / \'s'),
+  C('狗','gǒu','dog'),C('猫','māo','cat'),C('兔子','tùzi','rabbit'),C('老鼠','lǎoshǔ','mouse'),C('小鱼','xiǎoyú','little fish')
+];
+
+function newBuild(){
+  const greetTasks=['hi1','name','age','bday'].map(id=>G(id));
+  const f1=pick(SIBLINGS), f2=pick(FAM_WORDS);
+  const shufPets=shuffle(PET_WORDS);
+  const p1=shufPets[0], p2=shufPets[1], p3=shufPets[2], p4=shufPets[3];
+  const extraTasks=[
+    {chunks:[C('我','wǒ','I'),C('爱','ài','love'),C(f2.zh,f2.py,f2.en)],end:'。',en:'I love '+f2.en+'.'},
+    {chunks:[C('我','wǒ','I'),C('要','yào','want'),C(p1.zh,p1.py,p1.en)],end:'。',en:'I want a '+p1.en+'.'},
+    {chunks:[C('我','wǒ','I'),C('不要','bù yào','do not want'),C(p2.zh,p2.py,p2.en)],end:'。',en:'I do not want a '+p2.en+'.'},
+    {chunks:[C('我','wǒ','I'),C('喜欢','xǐhuan','like'),C(p3.zh,p3.py,p3.en)],end:'。',en:'I like '+p3.en+'.'},
+    {chunks:[C('我','wǒ','I'),C('不喜欢','bù xǐhuan','do not like'),C(p4.zh,p4.py,p4.en)],end:'。',en:'I do not like '+p4.en+'.'},
+    {chunks:[C('我','wǒ','I'),C('有','yǒu','have'),C('二','èr','two'),C('个','gè','unit'),C(f1.zh,f1.py,f1.en)],end:'。',en:'I have two '+f1.en+'s.'}
+  ];
+  S.build={tasks:[...greetTasks,...extraTasks],i:0,started:false,placed:[],tiles:[],target:[],solved:false,hinted:false,errs:0,marks:[],score:0};
+}
+function startBuild(){ S.build.started=true; loadTask(); }
+function loadTask(){
+  const b=S.build, ph=b.tasks[b.i]; b.target=ph.build||ph.chunks;
+  const extras=shuffle(DISTRACTORS.filter(d=>!b.target.some(t=>t.zh===d.zh))).slice(0,2);
+  b.tiles=shuffle([...b.target,...extras].map((c,i)=>({id:i,c,ci:i})));
+  b.placed=[]; b.solved=false; b.hinted=false; b.errs=0; b.marks=[];
+  renderGuided();
+}
+function renderGuided(){
+  const b=S.build, ph=b.tasks[b.i], box=$('#p3GuidedWrap');
+  box.innerHTML=SENTENCE_PATTERNS_HTML+'<div class="card"><div class="cardtop"><span class="count">Sentence '+(b.i+1)+' of 10</span><span class="chip">Extra tiles mixed in!</span></div>'+
+    '<div style="margin-top:12px"><div class="enbig" id="bPrompt"></div><div class="lit" id="bLit"></div></div>'+
+    '<div class="tray" id="tray"></div><div class="bank" id="bank"></div><div class="fb" id="bfb"></div>'+
+    '<div class="actions"><button class="btn pri" id="bHear" type="button">'+ICON.spk+' Listen</button><button class="btn gold" id="bHint" type="button">Hint</button><button class="btn" id="bClear" type="button">Clear</button><button class="btn pri" id="bNextT" type="button" hidden>'+(b.i===9?'Finish Guided Build':'Next sentence')+'</button></div></div>';
+  $('#bPrompt',box).textContent=ph.en; $('#bLit',box).textContent=ph.lit||'';
+  $('#bHear',box).onclick=()=>sayParts(lineParts(ph),$('#tray',box));
+  $('#bHint',box).onclick=hintBuild;
+  $('#bClear',box).onclick=()=>{ if(b.solved)return; b.placed=[]; b.marks=[]; renderGuidedTiles(); setFb('#bfb',''); };
+  $('#bNextT',box).onclick=()=>{ if(b.i>=9)finishBuild(); else {b.i++;loadTask();} };
+  renderGuidedTiles();
+}
+function tileEl(t,mark){
+  const isPunct=t.c.kind==='punct';
+  const k=el('button','tile c'+(t.ci%5)+(t.c.kind==='name'?' nm':'')+(isPunct?' punct':'')+(mark?' '+mark:'')); k.type='button';
+  k.append(el('span','py',isPunct?'punct':t.c.py),el('span','hz',t.c.zh),el('span','tn en-hint',t.c.en));
+  return k;
+}
+function renderGuidedTiles(){
+  const b=S.build, ph=b.tasks[b.i], tray=$('#tray'), bank=$('#bank');
+  tray.textContent=''; bank.textContent='';
+  for(let k=0;k<b.target.length;k++){
+    const t=b.placed[k];
+    if(t){
+      const e=tileEl(t,b.marks[k]);
+      e.onclick=()=>{ if(b.solved)return; b.placed.splice(k,1); b.marks=[]; renderGuidedTiles(); };
+      tray.append(e);
+    } else tray.append(el('span','slot'));
+  }
+  if(ph.end)tray.append(el('span','pu',ph.end));
+  b.tiles.forEach(t=>{
+    if(b.placed.includes(t))return;
+    const e=tileEl(t);
+    e.onclick=()=>{
+      if(b.solved)return;
+      if(b.placed.length>=b.target.length)return;
+      b.placed.push(t); b.marks=[]; if(S.sound)sayParts(chunkParts(t.c),null);
+      renderGuidedTiles(); if(b.placed.length===b.target.length)checkBuild();
+    };
+    bank.append(e);
+  });
+}
+function checkBuild(){
+  const b=S.build, ph=b.tasks[b.i];
+  const ok=b.placed.map((t,k)=>t.c.zh===b.target[k].zh);
+  if(ok.every(Boolean)){
+    b.solved=true; b.marks=ok.map(()=>'ok'); renderGuidedTiles(); play('good'); confetti(16);
+    if(!b.hinted&&b.errs===0){ b.score++; S.score=Math.max(S.score,b.score); updateUI(); }
+    setFb('#bfb','Correct! "'+ph.en+'"','good');
+    $('#bNextT').hidden=false; $('#bNextT').focus();
+  } else {
+    b.errs++; S.errors++; updateUI(); b.marks=ok.map(x=>x?'ok':'no'); play('bad'); renderGuidedTiles();
+    setFb('#bfb','Almost! Tap a red tile to remove it.','bad');
+  }
+}
+function hintBuild(){
+  const b=S.build; if(b.solved)return;
+  let k=0; while(k<b.placed.length&&b.placed[k].c.zh===b.target[k].zh)k++;
+  b.placed.length=k;
+  const t=b.tiles.find(x=>!b.placed.includes(x)&&x.c.zh===b.target[k].zh);
+  if(!t)return;
+  b.placed.push(t); b.hinted=true; b.marks=[]; renderGuidedTiles(); if(b.placed.length===b.target.length)checkBuild();
+}
+function finishBuild(){
+  S.done=true; S.score=Math.max(S.score,S.build.score); updateUI();
+  $('#p3GuidedWrap').innerHTML='<div class="card"><div class="result"><div class="big">'+S.build.score+' / 10</div><h3>Builder Badge Unlocked! 🎁</h3><p class="lead">Try Free Build or Paragraph Writing, or check your Summary!</p><div class="actions"><button class="btn" id="bAgain" type="button">New Guided Build</button><button class="btn pri" id="bToPara" type="button">Try Paragraph Builder</button><button class="btn gold" id="bSum" type="button">View Summary</button></div></div></div>';
+  $('#bAgain').onclick=()=>{newBuild();startBuild();};
+  $('#bToPara').onclick=()=>showP3Mode('para');
+  $('#bSum').onclick=()=>showTab(4);
+  play('win'); confetti(50);
+}
+
+/* ---------- Categorized Word Pool for Free Build & Paragraph ---------- */
+function getCategorizedPool(){
+  return [
+    {
+      title:'People & Family',
+      items:[
+        {zh:'我',py:'wǒ',en:'I / me',ci:0,kind:'zh'},
+        {zh:'你',py:'nǐ',en:'you',ci:1,kind:'zh'},
+        {zh:'他',py:'tā',en:'he',ci:2,kind:'zh'},
+        {zh:'她',py:'tā',en:'she',ci:3,kind:'zh'},
+        {zh:'爸爸',py:'bàba',en:'dad',ci:4,kind:'zh'},
+        {zh:'妈妈',py:'māma',en:'mom',ci:0,kind:'zh'},
+        {zh:'哥哥',py:'gēge',en:'older bro',ci:1,kind:'zh'},
+        {zh:'姐姐',py:'jiějie',en:'older sis',ci:2,kind:'zh'},
+        {zh:'弟弟',py:'dìdi',en:'younger bro',ci:3,kind:'zh'},
+        {zh:'妹妹',py:'mèimei',en:'younger sis',ci:4,kind:'zh'}
+      ]
+    },
+    {
+      title:'Animals & Things',
+      items:[
+        {zh:'狗',py:'gǒu',en:'dog',ci:1,kind:'zh'},
+        {zh:'猫',py:'māo',en:'cat',ci:2,kind:'zh'},
+        {zh:'兔子',py:'tùzi',en:'rabbit',ci:3,kind:'zh'},
+        {zh:'老鼠',py:'lǎoshǔ',en:'mouse',ci:4,kind:'zh'},
+        {zh:'小鱼',py:'xiǎoyú',en:'little fish',ci:0,kind:'zh'},
+        {zh:'生日',py:'shēngrì',en:'birthday',ci:3,kind:'zh'}
+      ]
+    },
+    {
+      title:'Verbs, Feelings & Connectors',
+      items:[
+        {zh:'是',py:'shì',en:'am/is/are',ci:0,kind:'zh'},
+        {zh:'的',py:'de',en:'of / \'s',ci:1,kind:'zh'},
+        {zh:'有',py:'yǒu',en:'have',ci:2,kind:'zh'},
+        {zh:'没有',py:'méiyǒu',en:'don\'t have',ci:3,kind:'zh'},
+        {zh:'爱',py:'ài',en:'love',ci:4,kind:'zh'},
+        {zh:'不爱',py:'bù ài',en:'don\'t love',ci:0,kind:'zh'},
+        {zh:'要',py:'yào',en:'want',ci:1,kind:'zh'},
+        {zh:'不要',py:'bù yào',en:'don\'t want',ci:2,kind:'zh'},
+        {zh:'喜欢',py:'xǐhuan',en:'like',ci:3,kind:'zh'},
+        {zh:'不喜欢',py:'bù xǐhuan',en:'don\'t like',ci:4,kind:'zh'},
+        {zh:'和',py:'hé',en:'and',ci:0,kind:'zh'},
+        {zh:'你好',py:'nǐ hǎo',en:'hello',ci:1,kind:'zh'}
+      ]
+    },
+    {
+      title:'Numbers & Unit Word (个)',
+      items:[
+        ...Array.from({length:10},(_,i)=>({zh:zhNum(i+1),py:pyNum(i+1),en:String(i+1),ci:i%5,kind:'zh'})),
+        {zh:'个',py:'gè',en:'unit word',ci:3,kind:'zh'},
+        {zh:'岁',py:'suì',en:'years old',ci:4,kind:'zh'}
+      ]
+    },
+    {
+      title:'Question Words & Time',
+      items:[
+        {zh:'谁',py:'shéi',en:'who',ci:0,kind:'zh'},
+        {zh:'几',py:'jǐ',en:'how many',ci:1,kind:'zh'},
+        {zh:'今年',py:'jīnnián',en:'this year',ci:2,kind:'zh'},
+        {zh:'今天',py:'jīntiān',en:'today',ci:3,kind:'zh'},
+        {zh:'明天',py:'míngtiān',en:'tomorrow',ci:4,kind:'zh'}
+      ]
+    },
+    {
+      title:'Sample & Custom Names',
+      items:S.customNames.map((n,i)=>({zh:n,py:n,en:'name',ci:i%5,kind:'name'}))
+    },
+    {
+      title:'Punctuation Marks',
+      items:[
+        {zh:'。',py:'',en:'period',ci:3,kind:'punct'},
+        {zh:'？',py:'',en:'question',ci:3,kind:'punct'},
+        {zh:'！',py:'',en:'exclaim',ci:3,kind:'punct'},
+        {zh:'，',py:'',en:'comma',ci:3,kind:'punct'}
+      ]
+    }
+  ];
+}
+
+function renderCategorizedPool(container,onPick){
+  container.innerHTML='';
+  const wrap=el('div','cat-pool');
+  getCategorizedPool().forEach(cat=>{
+    const grp=el('div','cat-group');
+    grp.append(el('div','cat-title',cat.title));
+    const row=el('div','cat-tiles');
+    cat.items.forEach(t=>{
+      const e=tileEl({c:t,ci:t.ci});
+      e.onclick=()=>{ if(S.sound)sayParts(chunkParts(t),null); onPick(t); };
+      row.append(e);
+    });
+    grp.append(row);
+    wrap.append(grp);
+  });
+  container.append(wrap);
+}
+
+/* ---------- Sentence Validator ---------- */
+const SUBJS=['我','你','他','她','爸爸','妈妈','哥哥','姐姐','弟弟','妹妹','狗','猫','兔子','老鼠','小鱼'];
+const NOUNS=['爸爸','妈妈','哥哥','姐姐','弟弟','妹妹','狗','猫','兔子','老鼠','小鱼','生日'];
+const NUMS=Array.from({length:10},(_,i)=>zhNum(i+1));
+const VERBS=['有','没有','爱','不爱','要','不要','喜欢','不喜欢'];
+
+function validateSentence(tiles){
+  if(!tiles.length) return {ok:false,msg:'Add some word tiles first.'};
+  const endTile=tiles[tiles.length-1];
+  const hasPunct=endTile&&endTile.kind==='punct';
+  const core=hasPunct?tiles.slice(0,-1):tiles.slice();
+  if(!core.length) return {ok:false,msg:'Add words before the punctuation mark.'};
+  if(core.some(t=>t.kind==='punct'&&t.zh!=='，')) return {ok:false,msg:'Put 。 ？ or ！ at the very end of the sentence.'};
+
+  const z=core.map(t=>t.zh);
+  const py=tiles.map(t=>t.py||t.zh).join(' ');
+  const fullZh=z.join('');
+  const isSubj=w=>SUBJS.includes(w)||core.some(t=>t.zh===w&&t.kind==='name');
+  const isNoun=w=>NOUNS.includes(w)||core.some(t=>t.zh===w&&t.kind==='name');
+  const enOf=w=>{ const t=core.find(x=>x.zh===w); return t?(t.kind==='name'?t.zh:t.en):w; };
+
+  const v1Map={'有':'have','没有':'do not have','爱':'love','不爱':'do not love','要':'want','不要':'do not want','喜欢':'like','不喜欢':'do not like'};
+  const v3Map={'有':'has','没有':'does not have','爱':'loves','不爱':'does not love','要':'wants','不要':'does not want','喜欢':'likes','不喜欢':'does not like'};
+  const conj=(s,v)=>(s==='我'||s==='你')?v1Map[v]:v3Map[v];
+
+  const isQuestion=z.includes('谁')||z.includes('几')||(z.includes('有')&&z.includes('没有'));
+  if(hasPunct&&isQuestion&&endTile.zh!=='？') return {ok:false,msg:'This is a question—end it with ？ instead of '+endTile.zh};
+  if(hasPunct&&!isQuestion&&endTile.zh==='？') return {ok:false,msg:'Statements end with 。 or ！ (not ？).'};
+
+  if(fullZh==='你好') return {ok:true,py,en:'Hello!'};
+  if(z.length===3&&isSubj(z[0])&&z[1]==='的'&&isNoun(z[2])){
+    return {ok:true,py,en:(z[0]==='我'?'My ':enOf(z[0])+'\'s ')+enOf(z[2])};
+  }
+  if(z.length===3&&isSubj(z[0])&&z[1]==='是'&&z[2]==='谁'){
+    return {ok:true,py,en:'Who is '+enOf(z[0])+'?'};
+  }
+  if(z.length===3&&isSubj(z[0])&&z[1]==='是'&&isNoun(z[2])){
+    return {ok:true,py,en:(z[0]==='我'?'I am ':enOf(z[0])+' is ')+enOf(z[2])+'.'};
+  }
+  if(z.length===3&&isSubj(z[0])&&VERBS.includes(z[1])&&isNoun(z[2])){
+    return {ok:true,py,en:enOf(z[0])+' '+conj(z[0],z[1])+' '+enOf(z[2])+'.'};
+  }
+  if(z.length===5&&isSubj(z[0])&&VERBS.includes(z[1])&&NUMS.includes(z[2])&&z[3]==='个'&&isNoun(z[4])){
+    return {ok:true,py,en:enOf(z[0])+' '+conj(z[0],z[1])+' '+enOf(z[2])+' '+enOf(z[4])+(z[2]==='一'?'':'s')+'.'};
+  }
+  if(z.length===5&&isSubj(z[0])&&VERBS.includes(z[1])&&isNoun(z[2])&&z[3]==='和'&&isNoun(z[4])){
+    return {ok:true,py,en:enOf(z[0])+' '+conj(z[0],z[1])+' '+enOf(z[2])+' and '+enOf(z[4])+'.'};
+  }
+  if(z.length===5&&z[0]==='你'&&z[1]==='有'&&z[2]==='几'&&z[3]==='个'&&isNoun(z[4])){
+    return {ok:true,py,en:'How many '+enOf(z[4])+'s do you have?'};
+  }
+  if(z.length===4&&z[0]==='你'&&z[1]==='有'&&z[2]==='没有'&&isNoun(z[3])){
+    return {ok:true,py,en:'Do you have '+enOf(z[3])+'?'};
+  }
+  if(z.length===4&&isSubj(z[0])&&z[1]==='今年'&&NUMS.includes(z[2])&&z[3]==='岁'){
+    const be=z[0]==='我'?'am':(z[0]==='你'?'are':'is');
+    return {ok:true,py,en:enOf(z[0])+' '+be+' '+enOf(z[2])+' years old.'};
+  }
+  if(z.length===4&&isSubj(z[0])&&z[1]==='今年'&&z[2]==='几'&&z[3]==='岁'){
+    return {ok:true,py,en:'How old is '+enOf(z[0])+'?'};
+  }
+  if((z[0]==='今天'||z[0]==='明天')&&z[1]==='是'&&z.includes('生日')){
+    return {ok:true,py,en:enOf(z[0])+' is birthday!'};
+  }
+  return {ok:false,msg:'Check your sentence pattern! Example: 我 + 喜欢 + 兔子 + 。 or 我 + 不要 + 老鼠 + 。'};
+}
+
+/* ---------- Free Build ---------- */
+function renderFreeBuild(){
+  const box=$('#p3FreeWrap');
+  box.innerHTML=SENTENCE_PATTERNS_HTML+'<div class="card"><h3>Free Build · Create Any Sentence</h3>'+
+    '<p class="lead" style="margin-top:4px">Pick tiles from the categorized word pool below (including punctuation), then tap <b>Check</b>.</p>'+
+    '<div class="tray" id="freeTray"></div>'+
+    '<div class="actions"><button class="btn pri" id="freeCheck" type="button">✓ Check Sentence</button><button class="btn" id="freeClear" type="button">Clear</button></div>'+
+    '<div class="fb" id="freeFb"></div>'+
+    '<div id="freeCatPool"></div></div>';
+
+  function drawTray(){
+    const tray=$('#freeTray',box);
+    tray.textContent='';
+    if(!S.freeTiles.length) tray.innerHTML='<span style="color:var(--ink2);font-weight:700;margin:auto">Tap categorized word tiles below to build your sentence...</span>';
+    S.freeTiles.forEach((t,idx)=>{
+      const e=tileEl({c:t,ci:t.ci});
+      e.onclick=()=>{ S.freeTiles.splice(idx,1); drawTray(); };
+      tray.append(e);
+    });
+  }
+
+  renderCategorizedPool($('#freeCatPool',box),t=>{ S.freeTiles.push(t); drawTray(); });
+  $('#freeClear',box).onclick=()=>{ S.freeTiles=[]; setFb('#freeFb',''); drawTray(); };
+  $('#freeCheck',box).onclick=()=>{
+    const res=validateSentence(S.freeTiles);
+    if(res.ok){
+      play('good');
+      setFb('#freeFb','✓ Correct! '+res.py+' — "'+res.en+'"','good');
+      sayParts(S.freeTiles.filter(t=>t.kind!=='punct').map(t=>({t:t.zh,lang:t.kind==='name'?'en':'zh'})),$('#freeTray',box));
+    } else {
+      play('bad'); setFb('#freeFb','✕ '+res.msg,'bad');
+    }
+  };
+  drawTray();
+}
+
+/* ---------- Paragraph Builder ---------- */
+let paraCur=[];
+function renderParaBuild(){
+  const box=$('#p3ParaWrap');
+  box.innerHTML=SENTENCE_PATTERNS_HTML+'<div class="card"><h3>Paragraph Writing · About My Family & Pets (10 Sentences)</h3>'+
+    '<p class="lead" style="margin-top:4px">Use the sample names or type your own English name, build 10 sentences with punctuation, and tap <b>Check Paragraph</b>.</p>'+
+    '<div class="name-adder"><input id="inCustomName" type="text" placeholder="Type English name (e.g. Lucas)" maxlength="18"><button class="btn sm pri" id="btnAddName" type="button">+ Add Name Tile</button></div>'+
+    '<div class="tray" id="paraTray"></div>'+
+    '<div class="actions"><button class="btn pri" id="paraAddSent" type="button">+ Add Sentence to Paragraph</button><button class="btn" id="paraClearCur" type="button">Clear Tiles</button></div>'+
+    '<div id="paraCatPool"></div>'+
+    '<hr style="margin:18px 0;border:0;border-top:1.5px solid var(--line)">'+
+    '<div class="cardtop"><h3>Your Paragraph (<span id="paraCount">0</span> / 10 sentences)</h3><button class="btn gold" id="paraCheckAll" type="button">✓ Check Paragraph</button></div>'+
+    '<div class="para-list" id="paraList"></div><div class="fb" id="paraFb"></div></div>';
+
+  function drawPool(){
+    renderCategorizedPool($('#paraCatPool',box),t=>{ paraCur.push(t); drawTrayAndList(); });
+  }
+
+  function drawTrayAndList(){
+    const tray=$('#paraTray',box), list=$('#paraList',box);
+    tray.textContent=''; list.textContent='';
+    $('#paraCount',box).textContent=String(S.paraSents.length);
+
+    if(!paraCur.length) tray.innerHTML='<span style="color:var(--ink2);font-weight:700;margin:auto">Build sentence #'+(S.paraSents.length+1)+' here...</span>';
+    paraCur.forEach((t,idx)=>{
+      const e=tileEl({c:t,ci:t.ci}); e.onclick=()=>{ paraCur.splice(idx,1); drawTrayAndList(); }; tray.append(e);
+    });
+    S.paraSents.forEach((s,i)=>{
+      const row=el('div','para-item'+(s.status?' '+s.status:''));
+      const txt=el('div');
+      const hasEndPunct=s.tiles.length&&s.tiles[s.tiles.length-1].kind==='punct';
+      const sentText=s.tiles.map(t=>t.zh).join('')+(hasEndPunct?'':'。');
+      txt.innerHTML='<b>'+(i+1)+'. '+sentText+'</b> <span style="font-size:.82rem;color:var(--ink2)">'+(s.en||'')+'</span>';
+      const btns=el('div'); btns.style.display='flex'; btns.style.gap='6px';
+      const pb=el('button','btn sm'); pb.type='button'; pb.innerHTML=ICON.spk;
+      pb.onclick=()=>sayParts(s.tiles.filter(t=>t.kind!=='punct').map(t=>({t:t.zh,lang:t.kind==='name'?'en':'zh'})),null);
+      const db=el('button','btn sm'); db.type='button'; db.textContent='✕';
+      db.onclick=()=>{ S.paraSents.splice(i,1); drawTrayAndList(); };
+      btns.append(pb,db); row.append(txt,btns); list.append(row);
+    });
+  }
+
+  $('#btnAddName',box).onclick=()=>{
+    const v=($('#inCustomName',box).value||'').trim();
+    if(!v)return;
+    if(!S.customNames.includes(v)) S.customNames.push(v);
+    $('#inCustomName',box).value=''; drawPool(); toast('Added name tile: '+v);
+  };
+  $('#paraClearCur',box).onclick=()=>{ paraCur=[]; drawTrayAndList(); };
+  $('#paraAddSent',box).onclick=()=>{
+    if(!paraCur.length){ toast('Add tiles to build a sentence first.'); return; }
+    if(S.paraSents.length>=10){ toast('You already have 10 sentences! Tap Check Paragraph.'); return; }
+    S.paraSents.push({tiles:paraCur.slice(),status:'',en:''});
+    paraCur=[]; drawTrayAndList();
+  };
+  $('#paraCheckAll',box).onclick=()=>{
+    if(S.paraSents.length<10){
+      play('bad'); setFb('#paraFb','You have '+S.paraSents.length+' sentences. Please create 10 sentences to complete your paragraph!','bad');
+      return;
+    }
+    let goodCount=0;
+    S.paraSents.forEach(s=>{
+      const r=validateSentence(s.tiles);
+      s.status=r.ok?'ok':'no';
+      s.en=r.ok?r.en:r.msg;
+      if(r.ok)goodCount++;
+    });
+    drawTrayAndList();
+    if(goodCount===10){
+      play('win'); confetti(45);
+      setFb('#paraFb','🎉 Amazing! All 10 sentences in your paragraph are correct!','good');
+    } else {
+      play('bad');
+      setFb('#paraFb',goodCount+' / 10 sentences are correct. Fix the red sentences and tap Check again!','bad');
+    }
+  };
+  drawPool();
+  drawTrayAndList();
+}
+
+function showP3Mode(m){
+  S.p3Mode=m;
+  $('#p3Words').setAttribute('aria-pressed',m==='words');
+  $('#p3Guided').setAttribute('aria-pressed',m==='guided');
+  $('#p3Free').setAttribute('aria-pressed',m==='free');
+  $('#p3Para').setAttribute('aria-pressed',m==='para');
+  $('#p3WordsWrap').hidden=m!=='words';
+  $('#p3GuidedWrap').hidden=m!=='guided';
+  $('#p3FreeWrap').hidden=m!=='free';
+  $('#p3ParaWrap').hidden=m!=='para';
+  stopSpeech();
+  if(m==='words'&&!$('#p3WordsWrap').children.length) mountWordList($('#p3WordsWrap'));
+  if(m==='guided'&&!S.build.started) startBuild();
+  if(m==='free') renderFreeBuild();
+  if(m==='para') renderParaBuild();
+}
+$('#p3Words').onclick=()=>showP3Mode('words');
+$('#p3Guided').onclick=()=>showP3Mode('guided');
+$('#p3Free').onclick=()=>showP3Mode('free');
+$('#p3Para').onclick=()=>showP3Mode('para');
+
+/* ---------- Selfie, Save/Load, PNG Export ---------- */
+let camStream=null;
+$('#btnCam').onclick=async()=>{
+  const vid=$('#camVid');
+  if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; vid.hidden=true; $('#btnSnap').hidden=true; $('#btnCam').textContent='Camera'; return; }
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:400,height:400}});
+    vid.srcObject=camStream; vid.hidden=false; $('#selfieImg').hidden=true; $('#selfiePh').hidden=true;
+    $('#btnSnap').hidden=false; $('#btnCam').textContent='Stop';
+  }catch(e){ toast('Camera unavailable. Use Upload instead.'); }
+};
+$('#btnSnap').onclick=()=>{
+  const vid=$('#camVid'), c=document.createElement('canvas'); c.width=300; c.height=300;
+  const g=c.getContext('2d'), side=Math.min(vid.videoWidth,vid.videoHeight);
+  g.drawImage(vid,(vid.videoWidth-side)/2,(vid.videoHeight-side)/2,side,side,0,0,300,300);
+  S.selfie=c.toDataURL('image/png');
+  if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; }
+  vid.hidden=true; $('#btnSnap').hidden=true; $('#btnCam').textContent='Retake';
+  updateUI(); toast('Selfie captured!');
+};
+$('#btnUploadSelfie').onclick=()=>$('#fileSelfie').click();
+$('#fileSelfie').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader(); r.onload=()=>{ S.selfie=r.result; updateUI(); toast('Photo added!'); }; r.readAsDataURL(f);
+};
+
+$('#btnSave').onclick=()=>{
+  const payload={version:4,theme:S.theme,p:S.p,selfie:S.selfie,score:S.score,done:S.done,errors:S.errors,attempts:S.attempts,customNames:S.customNames,paraSents:S.paraSents};
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='nihao-progress-'+(S.p.name||'student').toLowerCase().replace(/\s+/g,'-')+'.json';
+  a.click(); toast('Progress saved!');
+};
+$('#btnLoad').onclick=()=>$('#fileLoad').click();
+$('#fileLoad').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(d.p)S.p=Object.assign(S.p,d.p);
+      if(d.theme)setTheme(d.theme);
+      if(d.selfie)S.selfie=d.selfie;
+      if(typeof d.score==='number')S.score=d.score;
+      if(typeof d.done==='boolean')S.done=d.done;
+      if(typeof d.errors==='number')S.errors=d.errors;
+      if(typeof d.attempts==='number')S.attempts=d.attempts;
+      if(d.customNames)S.customNames=d.customNames;
+      if(d.paraSents)S.paraSents=d.paraSents;
+      syncProfileInputs(); setup(false); updateUI(); toast('Progress loaded!');
+    }catch(err){ toast('Invalid save file.'); }
+  };
+  r.readAsText(f);
+};
+
+$('#btnDownloadPng').onclick=()=>{
+  const c=$('#exportCanvas'), g=c.getContext('2d'), tm=THEME_META[S.theme];
+  const W=c.width, H=c.height;
+  g.fillStyle=tm.bg; g.fillRect(0,0,W,H);
+  g.strokeStyle=tm.accent; g.lineWidth=14; g.strokeRect(24,24,W-48,H-48);
+  g.strokeStyle=tm.accent2; g.lineWidth=4; g.strokeRect(42,42,W-84,H-84);
+
+  g.fillStyle=tm.accent; g.fillRect(50,50,W-100,130);
+  g.fillStyle='#FFFFFF'; g.textAlign='center';
+  g.font='800 42px "Plus Jakarta Sans",sans-serif';
+  g.fillText(tm.seal+'  Nǐ Hǎo Starter · Summary  '+tm.seal,W/2,112);
+  g.font='600 20px "Plus Jakarta Sans",sans-serif';
+  g.fillText('Theme: '+tm.name+'   |   Date: '+new Date().toLocaleDateString(),W/2,152);
+
+  const finishDraw=()=>{
+    g.fillStyle=tm.text; g.textAlign='center';
+    g.font='800 38px "Plus Jakarta Sans",sans-serif'; g.fillText(S.p.name,W/2,475);
+    g.font='600 22px "Plus Jakarta Sans",sans-serif'; g.globalAlpha=0.75;
+    g.fillText(S.p.grade+'  •  '+S.p.cls+'  •  Activity Attempts: '+S.attempts,W/2,512);
+    g.globalAlpha=1;
+
+    const pass=isPassed();
+    g.fillStyle=pass?'#16A34A':'#64748B';
+    g.beginPath(); g.roundRect(W/2-130,535,260,52,26); g.fill();
+    g.fillStyle='#FFFFFF'; g.font='800 26px "Plus Jakarta Sans",sans-serif';
+    g.fillText(pass?'✓ PASSED':'IN PROGRESS',W/2,570);
+
+    const boxes=[
+      {l:'TOTAL SCORE',v:S.score+' / 10'},
+      {l:'ERRORS',v:String(S.errors)},
+      {l:'ATTEMPTS',v:String(S.attempts)}
+    ];
+    boxes.forEach((b,i)=>{
+      const bx=165+i*220, by=625;
+      g.fillStyle=S.theme==='aurora'?'#1E293B':'#FFFFFF';
+      g.strokeStyle=tm.accent; g.lineWidth=3;
+      g.beginPath(); g.roundRect(bx,by,195,115,16); g.fill(); g.stroke();
+      g.fillStyle=tm.text; g.font='700 16px "Plus Jakarta Sans",sans-serif'; g.fillText(b.l,bx+97,by+38);
+      g.fillStyle=tm.accent; g.font='800 32px "Plus Jakarta Sans",sans-serif'; g.fillText(b.v,bx+97,by+86);
+    });
+
+    g.fillStyle=tm.text; g.font='800 24px "Plus Jakarta Sans",sans-serif'; g.fillText('EARNED BADGES',W/2,795);
+    const bdgs=[
+      {ic:'🎁',t:'Builder',on:S.done},
+      {ic:'👑',t:'MASTER',on:isMaster()}
+    ];
+    bdgs.forEach((b,i)=>{
+      const bx=255+i*250, by=820;
+      g.globalAlpha=b.on?1:0.28;
+      g.fillStyle=b.on?'#FEF3C7':'#E2E8F0';
+      g.strokeStyle=b.on?'#F59E0B':'#94A3B8'; g.lineWidth=3;
+      g.beginPath(); g.roundRect(bx,by,200,135,16); g.fill(); g.stroke();
+      g.font='46px sans-serif'; g.fillText(b.ic,bx+100,by+68);
+      g.fillStyle='#1F2937'; g.font='800 20px "Plus Jakarta Sans",sans-serif'; g.fillText(b.t,bx+100,by+110);
+      g.globalAlpha=1;
+    });
+
+    const a=document.createElement('a');
+    a.download='nihao-summary-'+(S.p.name||'student').toLowerCase().replace(/\s+/g,'-')+'.png';
+    a.href=c.toDataURL('image/png'); a.click(); toast('Summary PNG downloaded!');
+  };
+
+  const cx=W/2, cy=315, r=105;
+  const drawMasterOnSelfie=()=>{
+    if(!isMaster())return;
+    g.fillStyle='#F59E0B'; g.beginPath(); g.roundRect(cx-88,cy+62,176,38,19); g.fill();
+    g.strokeStyle='#FFFFFF'; g.lineWidth=3; g.stroke();
+    g.fillStyle='#FFFFFF'; g.font='800 20px "Plus Jakarta Sans",sans-serif'; g.textAlign='center';
+    g.fillText('★ MASTER ★',cx,cy+88);
+  };
+  if(S.selfie){
+    const img=new Image();
+    img.onload=()=>{
+      g.save(); g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.closePath(); g.clip();
+      g.drawImage(img,cx-r,cy-r,r*2,r*2); g.restore();
+      g.strokeStyle=tm.accent; g.lineWidth=8; g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.stroke();
+      drawMasterOnSelfie(); finishDraw();
+    };
+    img.src=S.selfie;
+  } else {
+    g.fillStyle=tm.accent; g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.fill();
+    g.fillStyle='#FFFFFF'; g.font='72px sans-serif'; g.textAlign='center'; g.fillText('🎓',cx,cy+25);
+    drawMasterOnSelfie(); finishDraw();
+  }
+};
+
+/* ---------- Wiring ---------- */
+function setTheme(t){
+  S.theme=t; document.documentElement.setAttribute('data-xmas',t);
+  $('#themeSeal').textContent=THEME_META[t].seal;
+  $$('.theme-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===t)));
+  updateUI();
+}
+$$('.theme-btn').forEach(b=>b.onclick=()=>setTheme(b.dataset.setTheme));
+
+function showTab(n){
+  S.tab=n; stopSpeech();
+  $('#tab3').setAttribute('aria-selected',String(n===3));
+  $('#tab4').setAttribute('aria-selected',String(n===4));
+  $('#p3').hidden=n!==3;
+  $('#p4').hidden=n!==4;
+  if(n===3&&S.p3Mode==='guided'&&!S.build.started)startBuild();
+  if(n===4)updateUI();
+}
+$('#tab3').onclick=()=>showTab(3);
+$('#tab4').onclick=()=>showTab(4);
+
+function toggle(id,fn){
+  const b=$(id); b.onclick=()=>{ const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on)); fn(on); };
+}
+toggle('#tgPy',on=>document.body.classList.toggle('hide-py',!on));
+toggle('#tgEn',on=>document.body.classList.toggle('hide-en',!on));
+toggle('#tgSnd',on=>{S.sound=on; if(!on)stopSpeech();});
+
+function initSelects(){
+  const g=$('#inGrade');
+  for(let i=1;i<=12;i++){ const o=el('option',null,'Grade '+i); o.value='Grade '+i; g.append(o); }
+  const m=$('#inMon');
+  MONTHS.forEach((n,i)=>{ const o=el('option',null,(i+1)+' · '+n); o.value=String(i+1); m.append(o); });
+  fillDays();
+}
+function fillDays(){
+  const d=$('#inDay'), max=[31,29,31,30,31,30,31,31,30,31,30,31][S.p.m-1];
+  d.textContent=''; for(let i=1;i<=max;i++){ const o=el('option',null,String(i)); o.value=String(i); d.append(o); }
+  if(S.p.d>max)S.p.d=max; d.value=String(S.p.d);
+}
+function syncProfileInputs(){
+  $('#inName').value=S.p.name; $('#inGrade').value=S.p.grade; $('#inClass').value=S.p.cls;
+  $('#inAge').value=S.p.age; $('#inMon').value=S.p.m; fillDays();
+  $('#meSum').textContent=S.p.name+' · '+S.p.grade+' ('+S.p.cls+')';
+}
+function onProfileChange(){
+  S.p.name=($('#inName').value||'').trim()||'Mia';
+  S.p.grade=$('#inGrade').value; S.p.cls=$('#inClass').value;
+  S.p.age=Math.max(4,Math.min(30,parseInt($('#inAge').value,10)||11));
+  S.p.m=+$('#inMon').value; fillDays(); S.p.d=+$('#inDay').value;
+  syncProfileInputs(); setup(false); updateUI();
+}
+['#inName','#inGrade','#inClass','#inAge','#inMon','#inDay'].forEach(id=>$(id).addEventListener('change',onProfileChange));
+
+function setup(resetScores=true){
+  stopSpeech();
+  S.greet=mkGreetSet(S.p);
+  if(resetScores){ S.score=0; S.done=false; S.errors=0; }
+  newBuild();
+  showP3Mode(S.p3Mode); updateUI();
+}
+
+initSelects(); syncProfileInputs(); setTheme('santa');
+if(hasTTS){ loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; }
+setup(true);
+})();
+</script>
+</body>
+</html>
